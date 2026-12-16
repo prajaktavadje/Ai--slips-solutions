@@ -1,0 +1,115 @@
+Q1. Given an array of integers, write a Python Program to sort the array in ascending order using 
+Selection Sort. 
+
+
+arr = [64, 25, 12, 22, 11]
+
+n = len(arr)
+
+for i in range(n):
+    min_index = i
+
+    for j in range(i + 1, n):
+        if arr[j] < arr[min_index]:
+            min_index = j
+
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+
+print("Sorted Array:", arr)
+
+
+Q2.  Implement Minimum Spanning Tree using Kruskal’s Algorithm. 
+
+
+edges = [
+    (1, 'A', 'B'),
+    (2, 'B', 'C'),
+    (3, 'A', 'C'),
+    (4, 'B', 'D'),
+    (5, 'C', 'D')
+]
+
+parent = {}
+
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])
+    return parent[x]
+
+def union(a, b):
+    parent[find(a)] = find(b)
+
+for edge in edges:
+    parent[edge[1]] = edge[1]
+    parent[edge[2]] = edge[2]
+
+total = 0
+
+print("Minimum Spanning Tree:")
+
+for weight, u, v in sorted(edges):
+    if find(u) != find(v):
+        union(u, v)
+        print(u, "-", v, ":", weight)
+        total += weight
+
+print("Minimum Cost:", total)
+
+OR
+
+Q2. Write a Program to implement 8-Puzzle problem using Python. 
+
+
+from collections import deque
+
+start = (1, 2, 3,
+         4, 0, 6,
+         7, 5, 8)
+
+goal = (1, 2, 3,
+        4, 5, 6,
+        7, 8, 0)
+
+queue = deque([(start, [])])
+visited = {start}
+
+while queue:
+    state, path = queue.popleft()
+
+    if state == goal:
+        print("Solution:", path)
+        print("Total Moves:", len(path))
+        break
+
+    zero = state.index(0)
+    row, col = divmod(zero, 3)
+
+    moves = [
+        (-1, 0, "Up"),
+        (1, 0, "Down"),
+        (0, -1, "Left"),
+        (0, 1, "Right")
+    ]
+
+    for dr, dc, move in moves:
+        r = row + dr
+        c = col + dc
+
+        if 0 <= r < 3 and 0 <= c < 3:
+            new_pos = r * 3 + c
+
+            new_state = list(state)
+            new_state[zero], new_state[new_pos] = (
+                new_state[new_pos], new_state[zero]
+            )
+
+            new_state = tuple(new_state)
+
+            if new_state not in visited:
+                visited.add(new_state)
+                queue.append((new_state, path + [move]))
+
+else:
+    print("No solution found")
+
+
