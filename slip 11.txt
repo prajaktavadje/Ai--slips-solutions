@@ -1,0 +1,76 @@
+Q1. Given an array of integers, write a Python Program to sort the array in ascending order using 
+Selection Sort. 
+
+
+arr = [64, 25, 12, 22, 11]
+
+for i in range(len(arr)):
+    min_index = i
+
+    for j in range(i + 1, len(arr)):
+        if arr[j] < arr[min_index]:
+            min_index = j
+
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+
+print("Sorted Array:", arr)
+
+
+Q2. Write a Python program to implement Breadth First Search algorithm. Refer the following 
+graph as an Input for the program. [Initial node=1,Goal node=8]
+
+
+from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [8],
+    5: [],
+    6: [],
+    7: [],
+    8: []
+}
+
+def bfs(start, goal):
+    visited = set()
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.add(node)
+
+            if node == goal:
+                print("\nGoal Found!")
+                return
+
+            for neighbour in graph[node]:
+                if neighbour not in visited:
+                    queue.append(neighbour)
+
+bfs(1, 8)
+
+
+OR
+
+Q2. Write a Program to Implement Monkey Banana Problem using Python.
+
+
+monkey = "floor"
+box = "corner"
+banana = "ceiling"
+
+print("Monkey is on the floor.")
+print("Box is in the corner.")
+print("Bananas are hanging from the ceiling.")
+
+print("\nStep 1: Monkey moves towards the box.")
+print("Step 2: Monkey pushes the box below the bananas.")
+print("Step 3: Monkey climbs on the box.")
+print("Step 4: Monkey takes the bananas.")
+
+print("\nMonkey got the bananas!")
