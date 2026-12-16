@@ -1,0 +1,104 @@
+Q1. Implement Dijkstra's Algorithm to find the shortest path from a single source for the following 
+graph G. 
+
+
+graph = {
+    'A': {'B': 4, 'C': 5},
+    'B': {'A': 4, 'C': 11, 'D': 9, 'E': 7},
+    'C': {'A': 5, 'B': 11, 'E': 3},
+    'D': {'B': 9, 'E': 13, 'F': 2},
+    'E': {'B': 7, 'C': 3, 'D': 13, 'F': 6},
+    'F': {'D': 2, 'E': 6}
+}
+
+dist = {node: float('inf') for node in graph}
+dist['A'] = 0
+
+visited = []
+
+while len(visited) < len(graph):
+    current = None
+
+    for node in graph:
+        if node not in visited:
+            if current is None or dist[node] < dist[current]:
+                current = node
+
+    visited.append(current)
+
+    for neighbour, weight in graph[current].items():
+        new_distance = dist[current] + weight
+
+        if new_distance < dist[neighbour]:
+            dist[neighbour] = new_distance
+
+print("Shortest distances from A:")
+
+for node in graph:
+    print(node, ":", dist[node])
+
+
+
+
+Q2. Write a Python program to implement Depth First Search algorithm. Refer the following graph 
+as an input for the program. [Initial node=1,Goal node=8]
+
+
+graph = {
+    1: [2, 3],
+    2: [1, 4, 5],
+    3: [1, 6, 7],
+    4: [2, 8],
+    5: [2, 8],
+    6: [3, 8],
+    7: [3, 8],
+    8: [4, 5, 6, 7]
+}
+
+visited = set()
+
+def dfs(node, goal):
+    visited.add(node)
+    print(node, end=" ")
+
+    if node == goal:
+        return True
+
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            if dfs(neighbour, goal):
+                return True
+
+    return False
+
+print("DFS Traversal:")
+
+dfs(1, 8)
+
+OR
+
+Q2. Write a Program to Implement Monkey Banana Problem using Python. 
+
+
+monkey = "door"
+box = "window"
+banana = "ceiling"
+
+print("Monkey is at", monkey)
+print("Box is at", box)
+print("Banana is at", banana)
+
+print("Monkey moves towards the box")
+
+monkey = box
+
+print("Monkey pushes the box under the banana")
+
+box = banana
+monkey = banana
+
+print("Monkey climbs on the box")
+print("Monkey takes the banana")
+
+print("Monkey eats the banana")
+
