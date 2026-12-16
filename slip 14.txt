@@ -1,0 +1,145 @@
+Q1. Given a number of cities and the cost of connecting them, find the minimum cost to connect all 
+cities. Use Prim's algorithm to solve. 
+
+
+graph = [
+    [0, 2, 0, 6, 0],
+    [2, 0, 3, 8, 5],
+    [0, 3, 0, 0, 7],
+    [6, 8, 0, 0, 9],
+    [0, 5, 7, 9, 0]
+]
+
+n = len(graph)
+selected = [False] * n
+selected[0] = True
+total = 0
+
+print("Minimum Spanning Tree:")
+
+for i in range(n - 1):
+    minimum = 999
+
+    for j in range(n):
+        if selected[j]:
+            for k in range(n):
+                if not selected[k] and graph[j][k] != 0:
+                    if graph[j][k] < minimum:
+                        minimum = graph[j][k]
+                        x, y = j, k
+
+    print(x, "-", y, ":", minimum)
+    total += minimum
+    selected[y] = True
+
+print("Total Cost:", total)
+
+Q2. Write a python program to implement A star Algorithm. 
+
+
+import heapq
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2)],
+    'C': [('D', 1)],
+    'D': [('E', 3)],
+    'E': []
+}
+
+h = {
+    'A': 5,
+    'B': 4,
+    'C': 2,
+    'D': 2,
+    'E': 0
+}
+
+def astar(start, goal):
+    queue = [(h[start], 0, start, [start])]
+    visited = set()
+
+    while queue:
+        f, cost, node, path = heapq.heappop(queue)
+
+        if node == goal:
+            print("Path:", path)
+            print("Cost:", cost)
+            return
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+
+        for neighbour, weight in graph[node]:
+            if neighbour not in visited:
+                new_cost = cost + weight
+                new_f = new_cost + h[neighbour]
+
+                heapq.heappush(
+                    queue,
+                    (new_f, new_cost, neighbour,
+                     path + [neighbour])
+                )
+
+astar('A', 'E')
+
+OR
+
+Q2. Write a program to solve Missionaries and Cannibals problem.
+
+
+
+from collections import deque
+
+start = (3, 3, 0)
+goal = (0, 0, 1)
+
+moves = [
+    (1, 0), (2, 0), (0, 1),
+    (0, 2), (1, 1)
+]
+
+def valid(m, c):
+    if m < 0 or c < 0 or m > 3 or c > 3:
+        return False
+
+    if m > 0 and c > m:
+        return False
+
+    mr = 3 - m
+    cr = 3 - c
+
+    if mr > 0 and cr > mr:
+        return False
+
+    return True
+
+def solve():
+    queue = deque([(start, [])])
+    visited = {start}
+
+    while queue:
+        state, path = queue.popleft()
+
+        if state == goal:
+            for step in path + [state]:
+                print(step)
+            return
+
+        m, c, boat = state
+
+        for x, y in moves:
+            if boat == 0:
+                new_state = (m-x, c-y, 1)
+            else:
+                new_state = (m+x, c+y, 0)
+
+            if valid(new_state[0], new_state[1]):
+                if new_state not in visited:
+                    visited.add(new_state)
+                    queue.append((new_state, path + [state]))
+
+solve()
+
