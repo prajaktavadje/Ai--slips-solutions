@@ -1,0 +1,139 @@
+Q1. Write a program to implement Best First Search. 
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': [],
+    'F': []
+}
+
+h = {
+    'A': 5,
+    'B': 3,
+    'C': 4,
+    'D': 1,
+    'E': 2,
+    'F': 0
+}
+
+def best_first_search(start, goal):
+    open_list = [start]
+    visited = []
+
+    while open_list:
+        open_list.sort(key=lambda x: h[x])
+        node = open_list.pop(0)
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.append(node)
+
+            if node == goal:
+                print("\nGoal Found!")
+                return
+
+            for neighbour in graph[node]:
+                if neighbour not in visited:
+                    open_list.append(neighbour)
+
+best_first_search('A', 'F')
+
+
+Q2.  Write a Program to implement 8-Puzzle problem using Python.
+
+
+from collections import deque
+
+start = (1, 2, 3,
+         4, 0, 6,
+         7, 5, 8)
+
+goal = (1, 2, 3,
+        4, 5, 6,
+        7, 8, 0)
+
+moves = {
+    'Up': -3,
+    'Down': 3,
+    'Left': -1,
+    'Right': 1
+}
+
+def solve():
+    queue = deque([(start, [])])
+    visited = {start}
+
+    while queue:
+        state, path = queue.popleft()
+
+        if state == goal:
+            print("Solution:", path)
+            return
+
+        zero = state.index(0)
+
+        for move, change in moves.items():
+            new_pos = zero + change
+
+            if 0 <= new_pos < 9:
+                if move == 'Left' and zero % 3 == 0:
+                    continue
+                if move == 'Right' and zero % 3 == 2:
+                    continue
+
+                new_state = list(state)
+                new_state[zero], new_state[new_pos] = (
+                    new_state[new_pos], new_state[zero]
+                )
+
+                new_state = tuple(new_state)
+
+                if new_state not in visited:
+                    visited.add(new_state)
+                    queue.append((new_state, path + [move]))
+
+solve()
+
+
+OR
+
+Q2. Solve traveling salesman problem using artificial intelligence technique.
+
+from itertools import permutations
+
+cities = ['A', 'B', 'C', 'D']
+
+cost = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+min_cost = float('inf')
+best_path = []
+
+for p in permutations(cities[1:]):
+    path = ['A'] + list(p) + ['A']
+    total = 0
+
+    for i in range(len(path) - 1):
+        a = cities.index(path[i])
+        b = cities.index(path[i + 1])
+        total += cost[a][b]
+
+    if total < min_cost:
+        min_cost = total
+        best_path = path
+
+print("Best Path:", best_path)
+print("Minimum Cost:", min_cost)
+
+
+
+
+
+
