@@ -1,0 +1,109 @@
+Q1. Write a Program to Implement Depth First Search using Python. 
+
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [8],
+    5: [],
+    6: [],
+    7: [],
+    8: []
+}
+
+visited = set()
+
+def dfs(node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            dfs(neighbour)
+
+print("DFS Traversal:")
+dfs(1)
+
+
+Q2. Write a Python program to implement Breadth First Search algorithm. Refer the following 
+graph as an Input for the program.[Initial node=1,Goal node=8] 
+
+
+
+from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [8],
+    5: [],
+    6: [],
+    7: [],
+    8: []
+}
+
+visited = set()
+queue = deque([1])
+
+while queue:
+    node = queue.popleft()
+
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                queue.append(neighbour)
+
+OR 
+
+Q2. Write a program to implement A* algorithm.
+
+graph = {
+    'A': {'B': 1, 'C': 4},
+    'B': {'D': 2, 'E': 5},
+    'C': {'F': 3},
+    'D': {'E': 2},
+    'E': {},
+    'F': {}
+}
+
+h = {
+    'A': 6,
+    'B': 4,
+    'C': 4,
+    'D': 2,
+    'E': 0,
+    'F': 3
+}
+
+start = 'A'
+goal = 'E'
+
+open_list = [(h[start], 0, start, [start])]
+visited = set()
+
+while open_list:
+    open_list.sort()
+    f, g, node, path = open_list.pop(0)
+
+    if node == goal:
+        print("Shortest Path:", path)
+        print("Total Cost:", g)
+        break
+
+    if node not in visited:
+        visited.add(node)
+
+        for neighbour, cost in graph[node].items():
+            new_g = g + cost
+            new_f = new_g + h[neighbour]
+
+            if neighbour not in visited:
+                open_list.append(
+                    (new_f, new_g, neighbour, path + [neighbour])
+                )
+
