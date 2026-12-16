@@ -1,0 +1,135 @@
+Q1. Write a Python program to implement Depth First Search algorithm. Refer the following graph 
+as an Input for the program. [Initial node=1,Goal node=8]
+
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [8],
+    5: [],
+    6: [],
+    7: [],
+    8: []
+}
+
+visited = set()
+
+def dfs(node, goal):
+    if node in visited:
+        return False
+
+    print(node, end=" ")
+    visited.add(node)
+
+    if node == goal:
+        return True
+
+    for neighbour in graph[node]:
+        if dfs(neighbour, goal):
+            return True
+
+    return False
+
+if dfs(1, 8):
+    print("\nGoal Found!")
+
+
+Q2.  Write a Program to Implement Alpha-Beta Pruning using Python.
+
+
+def minimax(depth, node, is_max, values,
+            alpha, beta):
+
+    if depth == 2:
+        return values[node]
+
+    if is_max:
+        best = -999
+
+        for i in range(2):
+            value = minimax(
+                depth + 1,
+                node * 2 + i,
+                False,
+                values,
+                alpha,
+                beta
+            )
+
+            best = max(best, value)
+            alpha = max(alpha, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+    else:
+        best = 999
+
+        for i in range(2):
+            value = minimax(
+                depth + 1,
+                node * 2 + i,
+                True,
+                values,
+                alpha,
+                beta
+            )
+
+            best = min(best, value)
+            beta = min(beta, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+values = [3, 5, 6, 9]
+
+result = minimax(
+    0, 0, True, values, -999, 999
+)
+
+print("Best Value:", result)
+
+
+OR
+
+Q2. Develop a Restaurant Reservation Assistant (A simple chatbot that helps customers make 
+reservations or ask about the menu.)
+
+
+print("Welcome to ABC Restaurant!")
+
+while True:
+    print("\n1. Book Table")
+    print("2. Restaurant Information")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        name = input("Enter your name: ")
+        people = input("Number of people: ")
+        date = input("Enter date: ")
+        time = input("Enter time: ")
+
+        print("\nTable booked successfully!")
+        print("Name:", name)
+        print("People:", people)
+        print("Date:", date)
+        print("Time:", time)
+
+    elif choice == "2":
+        print("Restaurant: ABC Restaurant")
+        print("Timing: 10 AM to 10 PM")
+        print("Food: Indian and Chinese")
+
+    elif choice == "3":
+        print("Thank you! Visit again.")
+        break
+
+    else:
+        print("Invalid choice!")
