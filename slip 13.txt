@@ -1,0 +1,99 @@
+Q1. Write a Program to Implement Breadth First Search using Python.
+
+
+from collections import deque
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [],
+    5: [],
+    6: [],
+    7: []
+}
+
+def bfs(start):
+    visited = set()
+    queue = deque([start])
+
+    while queue:
+        node = queue.popleft()
+
+        if node not in visited:
+            print(node, end=" ")
+            visited.add(node)
+
+            for neighbour in graph[node]:
+                queue.append(neighbour)
+
+bfs(1)
+
+
+Q2. Implement AO star Algorithm. 
+
+
+graph = {
+    'A': [('B', 'C'), ('D',)],
+    'B': [('E',)],
+    'C': [('F',)],
+    'D': [('G',)],
+    'E': [],
+    'F': [],
+    'G': []
+}
+
+cost = {
+    'A': 0,
+    'B': 1,
+    'C': 1,
+    'D': 5,
+    'E': 2,
+    'F': 3,
+    'G': 1
+}
+
+def ao_star(node):
+    if not graph[node]:
+        return cost[node]
+
+    values = []
+
+    for option in graph[node]:
+        total = 0
+
+        for child in option:
+            total += ao_star(child)
+
+        values.append(total)
+
+    return cost[node] + min(values)
+
+print("Minimum Cost:", ao_star('A'))
+
+OR
+
+Q2. Write a Program to Implement Depth First Search using Python.
+
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [],
+    5: [],
+    6: [],
+    7: []
+}
+
+visited = set()
+
+def dfs(node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            dfs(neighbour)
+
+dfs(1)
