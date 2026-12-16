@@ -1,0 +1,114 @@
+Q1. Use an undirected graph and develop a recursive algorithm for searching all the vertices 
+of a graph.
+
+
+graph = {
+    1: [2, 3],
+    2: [1, 4, 5],
+    3: [1, 6],
+    4: [2],
+    5: [2, 6],
+    6: [3, 5]
+}
+
+visited = set()
+
+def traverse(node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            traverse(neighbour)
+
+traverse(1)
+
+
+Q2. Write a Python program to implement Depth First Search algorithm. Refer the following graph 
+as an Input for the program. [Initial node=2,Goal node=7]
+
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [],
+    5: [],
+    6: [],
+    7: []
+}
+
+visited = set()
+
+def dfs(node, goal):
+    if node in visited:
+        return False
+
+    print(node, end=" ")
+    visited.add(node)
+
+    if node == goal:
+        return True
+
+    for neighbour in graph[node]:
+        if dfs(neighbour, goal):
+            return True
+
+    return False
+
+if dfs(2, 7):
+    print("\nGoal Found!")
+else:
+    print("\nGoal Not Found!")
+
+
+OR 
+
+Q2. Write a Program to Implement Tic-Tac-Toe game using Python. 
+
+
+board = [" "] * 9
+
+def display():
+    print(board[0], "|", board[1], "|", board[2])
+    print("--+---+--")
+    print(board[3], "|", board[4], "|", board[5])
+    print("--+---+--")
+    print(board[6], "|", board[7], "|", board[8])
+
+def check_winner(player):
+    wins = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ]
+
+    for w in wins:
+        if all(board[i] == player for i in w):
+            return True
+    return False
+
+player = "X"
+
+for i in range(9):
+    display()
+    position = int(input("Enter position (1-9): ")) - 1
+
+    if position < 0 or position > 8 or board[position] != " ":
+        print("Invalid position!")
+        continue
+
+    board[position] = player
+
+    if check_winner(player):
+        display()
+        print(player, "Wins!")
+        break
+
+    player = "O" if player == "X" else "X"
+
+else:
+    display()
+    print("Match Draw!")
+
+
