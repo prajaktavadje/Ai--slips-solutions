@@ -1,0 +1,139 @@
+Q1. Write a Program to Implement Depth First Search using Python.
+
+
+graph = {
+    1: [2, 3, 4],
+    2: [1, 4, 5],
+    3: [1, 4],
+    4: [1, 2, 3, 7],
+    5: [2, 6, 7],
+    6: [5, 7],
+    7: [4, 5, 6]
+}
+
+visited = set()
+
+def dfs(node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+
+        for neighbour in graph[node]:
+            dfs(neighbour)
+
+print("DFS Traversal:")
+dfs(1)
+
+
+Q2. Write a program to implement A* algorithm. 
+
+
+def astar(graph, heuristic, start, goal):
+
+    open_list = [start]
+    cost = {start: 0}
+    parent = {}
+
+    while open_list:
+
+        current = min(open_list,
+                      key=lambda n: cost[n] + heuristic[n])
+
+        if current == goal:
+            path = []
+
+            while current in parent:
+                path.append(current)
+                current = parent[current]
+
+            path.append(start)
+            path.reverse()
+
+            print("Shortest Path:", path)
+            print("Total Cost:", cost[goal])
+            return
+
+        open_list.remove(current)
+
+        for neighbour, weight in graph[current].items():
+
+            new_cost = cost[current] + weight
+
+            if neighbour not in cost or new_cost < cost[neighbour]:
+                cost[neighbour] = new_cost
+                parent[neighbour] = current
+
+                if neighbour not in open_list:
+                    open_list.append(neighbour)
+
+    print("Path not found")
+
+
+graph = {
+    'A': {'B': 1, 'C': 4},
+    'B': {'D': 2},
+    'C': {'D': 1},
+    'D': {}
+}
+
+heuristic = {
+    'A': 3,
+    'B': 2,
+    'C': 1,
+    'D': 0
+}
+
+astar(graph, heuristic, 'A', 'D')
+
+OR
+
+Q2. Write a Program to Implement Tic-Tac-Toe game using Python. 
+
+board = [" "] * 9
+
+def display():
+    print()
+    for i in range(0, 9, 3):
+        print(board[i], "|", board[i+1], "|", board[i+2])
+        print("---------")
+
+def check_winner():
+    win = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ]
+
+    for a, b, c in win:
+        if board[a] == board[b] == board[c] != " ":
+            return True
+
+    return False
+
+player = "X"
+
+for i in range(9):
+    display()
+
+    position = int(input("Enter position (1-9): ")) - 1
+
+    if position < 0 or position > 8 or board[position] != " ":
+        print("Invalid position!")
+        continue
+
+    board[position] = player
+
+    if check_winner():
+        display()
+        print(player, "Wins!")
+        break
+
+    if player == "X":
+        player = "O"
+    else:
+        player = "X"
+
+else:
+    display()
+    print("Match Draw!")
+
