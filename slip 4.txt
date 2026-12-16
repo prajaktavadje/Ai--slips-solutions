@@ -1,0 +1,110 @@
+Q1. Write a Python program to implement Depth First Search algorithm. Refer the following graph 
+as an Input for the program. [Initial node=1, Goal node=8]. 
+
+
+graph = {
+    1: [2, 3],
+    2: [1, 4, 5],
+    3: [1, 6, 7],
+    4: [2, 8],
+    5: [2, 8],
+    6: [3, 8],
+    7: [3, 8],
+    8: [4, 5, 6, 7]
+}
+
+visited = set()
+
+def dfs(node, goal):
+    visited.add(node)
+    print(node, end=" ")
+
+    if node == goal:
+        return True
+
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            if dfs(neighbour, goal):
+                return True
+
+    return False
+
+print("DFS Traversal:")
+dfs(1, 8)
+
+
+
+Q2. Write a program to implement AO* algorithm.
+
+
+graph = {
+    'A': [[('B', 1), ('C', 1)], [('D', 1)]],
+    'B': [[('E', 1)]],
+    'C': [[('F', 1)]],
+    'D': [[('G', 1), ('H', 1)]],
+    'E': [],
+    'F': [],
+    'G': [],
+    'H': []
+}
+
+def ao_star(node):
+    if not graph[node]:
+        return 0
+
+    costs = []
+
+    for option in graph[node]:
+        total = 0
+
+        for child, weight in option:
+            total += weight + ao_star(child)
+
+        costs.append(total)
+
+    return min(costs)
+
+print("Minimum Cost:", ao_star('A'))
+
+
+OR
+
+Q2. Write a Program to Implement Water-Jug problem using Python.
+
+
+
+from collections import deque
+
+def water_jug():
+    visited = set()
+    queue = deque([((0, 0), [])])
+
+    while queue:
+        (a, b), path = queue.popleft()
+
+        if (a, b) in visited:
+            continue
+
+        visited.add((a, b))
+        path = path + [(a, b)]
+
+        if a == 2 or b == 2:
+            print("Solution:")
+            for state in path:
+                print(state)
+            return
+
+        next_states = [
+            (4, b),                         # Fill 4L jug
+            (a, 3),                         # Fill 3L jug
+            (0, b),                         # Empty 4L jug
+            (a, 0),                         # Empty 3L jug
+            (a - min(a, 3-b), b + min(a, 3-b)),
+            (a + min(b, 4-a), b - min(b, 4-a))
+        ]
+
+        for state in next_states:
+            if state not in visited:
+                queue.append((state, path))
+
+water_jug()
