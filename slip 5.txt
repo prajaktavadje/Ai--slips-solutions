@@ -1,0 +1,116 @@
+Q1. Implement Dijkstra’s algorithm to find the shortest path from a source node to all other nodes in 
+a weighted graph. 
+
+
+graph = {
+    'A': {'B': 4, 'C': 2},
+    'B': {'A': 4, 'C': 1, 'D': 5},
+    'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+    'D': {'B': 5, 'C': 8, 'E': 2},
+    'E': {'C': 10, 'D': 2}
+}
+
+dist = {node: float('inf') for node in graph}
+dist['A'] = 0
+
+visited = set()
+
+while len(visited) < len(graph):
+    current = None
+
+    for node in graph:
+        if node not in visited:
+            if current is None or dist[node] < dist[current]:
+                current = node
+
+    if current is None or dist[current] == float('inf'):
+        break
+
+    visited.add(current)
+
+    for neighbour, weight in graph[current].items():
+        new_dist = dist[current] + weight
+
+        if new_dist < dist[neighbour]:
+            dist[neighbour] = new_dist
+
+print("Shortest distances from A:")
+
+for node in graph:
+    print(node, ":", dist[node])
+
+Q2. Write a program to implement Iterative Deepening DFS algorithm. 
+[ Goal Node =G] 
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': [],
+    'F': [],
+    'G': []
+}
+
+def dls(node, goal, depth):
+    if node == goal:
+        return True
+
+    if depth == 0:
+        return False
+
+    for neighbour in graph[node]:
+        if dls(neighbour, goal, depth - 1):
+            return True
+
+    return False
+
+def iddfs(start, goal):
+    for depth in range(10):
+        print("Depth:", depth)
+
+        if dls(start, goal, depth):
+            print("Goal Found:", goal)
+            return
+
+    print("Goal Not Found")
+
+iddfs('A', 'G')
+
+OR
+
+
+Q2. Write a Program to Implement Travelling Salesman Problem using Python.
+
+import itertools
+
+cities = ['A', 'B', 'C', 'D']
+
+cost = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+min_cost = float('inf')
+best_path = []
+
+for path in itertools.permutations(range(1, 4)):
+    route = (0,) + path + (0,)
+    total = 0
+
+    for i in range(len(route) - 1):
+        total += cost[route[i]][route[i+1]]
+
+    if total < min_cost:
+        min_cost = total
+        best_path = route
+
+print("Best Path:")
+
+for i in best_path:
+    print(cities[i], end=" ")
+
+print("\nMinimum Cost:", min_cost)
