@@ -1,0 +1,90 @@
+Q1. Given an array of integers, write a Python Program to sort the array in descending order using 
+Selection Sort. 
+
+
+arr = [64, 25, 12, 22, 11]
+
+n = len(arr)
+
+for i in range(n):
+    max_index = i
+
+    for j in range(i + 1, n):
+        if arr[j] > arr[max_index]:
+            max_index = j
+
+    arr[i], arr[max_index] = arr[max_index], arr[i]
+
+print("Sorted Array:", arr)
+
+
+Q2. Develop an elementary Chabot for any suitable customer interaction application.
+
+
+print("Welcome to ABC Shop Chatbot!")
+
+while True:
+    user = input("You: ").lower()
+
+    if user == "hello":
+        print("Bot: Hello! Welcome to ABC Shop.")
+
+    elif user == "products":
+        print("Bot: We sell clothes, shoes and bags.")
+
+    elif user == "price":
+        print("Bot: Prices start from Rs. 100.")
+
+    elif user == "timing":
+        print("Bot: Our shop is open from 10 AM to 9 PM.")
+
+    elif user == "thank you":
+        print("Bot: You are welcome!")
+
+    elif user == "bye":
+        print("Bot: Thank you! Visit again.")
+        break
+
+    else:
+        print("Bot: Sorry, I don't understand.")
+
+OR
+
+Q2. Write a Program to Implement Water-Jug problem using Python.
+
+
+from collections import deque
+
+def water_jug():
+    queue = deque([((0, 0), [])])
+    visited = set()
+
+    while queue:
+        (a, b), path = queue.popleft()
+
+        if (a, b) in visited:
+            continue
+
+        visited.add((a, b))
+        path = path + [(a, b)]
+
+        if a == 2 or b == 2:
+            print("Solution:")
+            for state in path:
+                print(state)
+            return
+
+        states = [
+            (4, b),
+            (a, 3),
+            (0, b),
+            (a, 0),
+            (a - min(a, 3-b), b + min(a, 3-b)),
+            (a + min(b, 4-a), b - min(b, 4-a))
+        ]
+
+        for state in states:
+            if state not in visited:
+                queue.append((state, path))
+
+water_jug()
