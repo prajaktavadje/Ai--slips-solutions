@@ -1,0 +1,128 @@
+Q1. Given a number of cities and the cost of connecting them, find the minimum cost to connect all 
+cities. Use Prim's algorithm to solve. 
+
+
+graph = [
+    [0, 2, 0, 6, 0],
+    [2, 0, 3, 8, 5],
+    [0, 3, 0, 0, 7],
+    [6, 8, 0, 0, 9],
+    [0, 5, 7, 9, 0]
+]
+
+n = len(graph)
+selected = [False] * n
+selected[0] = True
+
+total = 0
+
+print("Minimum Spanning Tree:")
+
+for i in range(n - 1):
+    minimum = 999
+    x = 0
+    y = 0
+
+    for j in range(n):
+        if selected[j]:
+            for k in range(n):
+                if not selected[k] and graph[j][k]:
+                    if graph[j][k] < minimum:
+                        minimum = graph[j][k]
+                        x = j
+                        y = k
+
+    print(x, "-", y, ":", minimum)
+    total += minimum
+    selected[y] = True
+
+print("Total Cost:", total)
+
+
+Q2. Write a program to implement A* algorithm.
+
+
+import heapq
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2)],
+    'C': [('D', 1)],
+    'D': [('E', 3)],
+    'E': []
+}
+
+h = {
+    'A': 5,
+    'B': 4,
+    'C': 2,
+    'D': 2,
+    'E': 0
+}
+
+def astar(start, goal):
+    queue = [(h[start], 0, start, [start])]
+    visited = set()
+
+    while queue:
+        f, cost, node, path = heapq.heappop(queue)
+
+        if node == goal:
+            print("Path:", path)
+            print("Cost:", cost)
+            return
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+
+        for neighbour, weight in graph[node]:
+            if neighbour not in visited:
+                new_cost = cost + weight
+                new_f = new_cost + h[neighbour]
+
+                heapq.heappush(
+                    queue,
+                    (new_f, new_cost, neighbour,
+                     path + [neighbour])
+                )
+
+astar('A', 'E')
+
+
+OR
+
+Q2. Write a Python program to implement Mini-Max Algorithm.
+
+
+tree = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G']
+}
+
+scores = {
+    'D': 3,
+    'E': 5,
+    'F': 2,
+    'G': 9
+}
+
+def minimax(node, is_max):
+    if node not in tree:
+        return scores[node]
+
+    values = []
+
+    for child in tree[node]:
+        values.append(minimax(child, not is_max))
+
+    if is_max:
+        return max(values)
+    else:
+        return min(values)
+
+result = minimax('A', True)
+
+print("Best Value:", result)
